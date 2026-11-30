@@ -11,6 +11,7 @@ import de.devdudes.aoc.aoc2022.AdventOfCode2022
 import de.devdudes.aoc.aoc2023.AdventOfCode2023
 import de.devdudes.aoc.aoc2024.AdventOfCode2024
 import de.devdudes.aoc.aoc2025.AdventOfCode2025
+import de.devdudes.aoc.aoc2026.AdventOfCode2026
 
 /**
  * Object for defining the main function which solves all days which are implemented (days that are not ignored).
@@ -119,5 +120,15 @@ object SolveAllDays2025 {
     @JvmStatic
     fun main(args: Array<String>) {
         AdventOfCode2025().solveAllDays()
+    }
+}
+
+/**
+ * Object for defining the main function which solves all days which are implemented (days that are not ignored).
+ */
+object SolveAllDays2026 {
+    @JvmStatic
+    fun main(args: Array<String>) {
+        AdventOfCode2026().solveAllDays()
     }
 }
