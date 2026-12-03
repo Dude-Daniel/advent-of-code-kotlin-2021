@@ -85,10 +85,10 @@ private data class CityMap(val coordinates: Grid2D<Int>) {
     }
 
     fun getShortestRouteMaxThreeSteps(): CityRoute {
-        val start = CityPointData(Point(0, 0), Direction.RIGHT, 0)
+        val start = CityPointData(Point.ZERO, Direction.RIGHT, 0)
 
         val shortestPath = coordinates.findShortestPath(
-            start = Point(0, 0),
+            start = Point.ZERO,
             startData = start,
             end = coordinates.requireLastPoint,
             neighbours = { data, _ ->
@@ -107,10 +107,10 @@ private data class CityMap(val coordinates: Grid2D<Int>) {
     }
 
     fun getShortestRouteMinFourMaxTenSteps(): CityRoute {
-        val start = CityPointData(Point(0, 0), Direction.RIGHT, 0)
+        val start = CityPointData(Point.ZERO, Direction.RIGHT, 0)
 
         val shortestPath = coordinates.findShortestPath(
-            start = Point(0, 0),
+            start = Point.ZERO,
             startData = start,
             end = coordinates.requireLastPoint,
             endCondition = { data, _ -> data.directionSteps >= 4 },

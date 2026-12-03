@@ -87,7 +87,7 @@ private class HeadquarterStreetGrid(private val input: String) {
                 is MoveDirection.Right -> currentDirection.turnRight()
             }
 
-            val lastPoint = path.lastOrNull()?.to ?: Point(0, 0)
+            val lastPoint = path.lastOrNull()?.to ?: Point.ZERO
             val nextPoint = lastPoint.move(currentDirection, move.distance)
             val line = lastPoint lineTo nextPoint
 

@@ -64,7 +64,7 @@ private sealed class MemoryCell {
 
 private data class MemoryGrid(private val size: Int, private val cellDropPositions: List<Point>) {
 
-    private val start = Point(0, 0)
+    private val start = Point.ZERO
     private val end = Point(size - 1, size - 1)
 
     private fun Grid2D<MemoryCell>.getValidCell(point: Point): MemoryCell.Valid = get(point) as MemoryCell.Valid

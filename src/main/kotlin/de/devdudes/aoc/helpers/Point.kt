@@ -4,7 +4,12 @@ import kotlin.math.absoluteValue
 import kotlin.math.max
 import kotlin.math.min
 
-data class Point(val x: Int, val y: Int)
+data class Point(val x: Int, val y: Int) {
+    companion object {
+        val ZERO = Point(0, 0)
+        val ONE = Point(1, 1)
+    }
+}
 
 operator fun Point.minus(other: Point): Point = Point(x = x - other.x, y = y - other.y)
 operator fun Point.plus(other: Point): Point = Point(x = x + other.x, y = y + other.y)
