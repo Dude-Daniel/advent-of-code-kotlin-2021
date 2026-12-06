@@ -119,6 +119,19 @@ fun <T> Grid2D<T>.edit(block: MutableGrid2D<T>.() -> Unit): Grid2D<T> =
 
 fun <T> Grid2D<T>.transpose(): Grid2D<T> = Grid2D(getRawValues().transpose())
 
+/**
+ * Mirrors left-to-right (reverses each individual row).
+ */
+fun <T> Grid2D<T>.flippedHorizontally(): Grid2D<T> = Grid2D(getRawValues().map { row -> row.reversed() })
+
+/**
+ * Mirrors top-to-bottom (reverses the order of the rows)
+ */
+fun <T> Grid2D<T>.flippedVertically(): Grid2D<T> = Grid2D(getRawValues().asReversed())
+
+fun <T> Grid2D<T>.rotatedClockwise(): Grid2D<T> = transpose().flippedHorizontally()
+fun <T> Grid2D<T>.rotatedCounterClockwise(): Grid2D<T> = transpose().flippedVertically()
+
 // find / search functions
 
 fun <T> Grid2D<T>.positionOf(predicate: (T) -> Boolean): Point? {
@@ -206,6 +219,16 @@ interface Grid2D<out T> : Collection<T> {
      */
     val requireLastPoint: Point
 
+    /**
+     * The center point of the grid.
+     */
+    val centerPoint: Point
+
+    /**
+     * The center value of the grid.
+     */
+    val centerValue: T
+
     fun pointOfIndex(index: Int): Point = Point(x = index % rows, y = index / rows)
 
     operator fun get(point: Point): T
@@ -236,6 +259,11 @@ abstract class Grid2DBase<T> : Grid2D<T> {
         if (isEmpty()) null else Point(x = getRawValues().first().size - 1, y = getRawValues().size - 1)
     }
     override val requireLastPoint: Point by lazy { lastPoint ?: throw NoSuchElementException() }
+
+    override val centerPoint: Point
+        get() = Point(x = columns / 2, y = rows / 2)
+    override val centerValue: T
+        get() = get(centerPoint)
 
     override operator fun get(point: Point): T = getRawValues()[point.y][point.x]
     override fun getOrNull(point: Point): T? = getRawValues().getOrNull(point.y)?.getOrNull(point.x)
