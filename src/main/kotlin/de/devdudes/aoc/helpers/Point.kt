@@ -20,6 +20,11 @@ fun Point.distanceTo(other: Point): Int {
     return delta.x.absoluteValue + delta.y.absoluteValue
 }
 
+fun Point.centerTo(other: Point): Point {
+    val delta = other - this
+    return this + Point(delta.x / 2, delta.y / 2)
+}
+
 fun Point.move(direction: Direction, distance: Int = 1): Point =
     when (direction) {
         Direction.TOP -> copy(y = y - distance)

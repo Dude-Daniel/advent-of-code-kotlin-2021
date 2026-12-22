@@ -6,6 +6,20 @@ import kotlin.test.assertEquals
 class PointTest {
 
     @Test
+    fun distanceTo() {
+        assertEquals(expected = 0, actual = Point(2, 3).distanceTo(Point(2, 3)))
+        assertEquals(expected = 9, actual = Point(2, 3).distanceTo(Point(6, 8)))
+        assertEquals(expected = 12, actual = Point(2, 3).distanceTo(Point(-2, -5)))
+    }
+
+    @Test
+    fun centerTo() {
+        assertEquals(expected = Point(1, 1), actual = Point(1, 1).centerTo(Point(1, 1)))
+        assertEquals(expected = Point(3, 5), actual = Point(2, 3).centerTo(Point(4, 7)))
+        assertEquals(expected = Point(-1, -1), actual = Point(2, 3).centerTo(Point(-4, -5)))
+    }
+
+    @Test
     fun `neighborFour - including center element`() {
         assertEquals(
             expected = setOf(

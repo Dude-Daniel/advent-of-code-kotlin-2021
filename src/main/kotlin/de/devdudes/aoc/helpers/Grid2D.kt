@@ -85,6 +85,19 @@ fun <T> Grid2D<T>.subGrid(
     }.toGrid()
 }
 
+fun <T> Grid2D<T>.valuesAtRow(index: Int): List<T> {
+    if (index !in 0 until rows) error("index is out of range: $index")
+    return getRawValues()[index]
+}
+
+fun <T> Grid2D<T>.valuesAtColumn(index: Int): List<T> {
+    if (index !in 0 until columns) error("index is out of range: $index")
+    return getRawValues().map { it[index] }
+}
+
+fun <T> Grid2D<T>.rowValues(): List<List<T>> = getRawValues()
+fun <T> Grid2D<T>.columnValues(): List<List<T>> = getRawValues().transpose()
+
 // mapping functions
 
 inline fun <T, R> Grid2D<T>.mapValues(transform: (T) -> R): Grid2D<R> =
@@ -131,6 +144,34 @@ fun <T> Grid2D<T>.flippedVertically(): Grid2D<T> = Grid2D(getRawValues().asRever
 
 fun <T> Grid2D<T>.rotatedClockwise(): Grid2D<T> = transpose().flippedHorizontally()
 fun <T> Grid2D<T>.rotatedCounterClockwise(): Grid2D<T> = transpose().flippedVertically()
+
+fun <T> MutableGrid2D<T>.swapRows(indexA: Int, indexB: Int): MutableGrid2D<T> {
+    if (indexA == indexB) return this
+    if (indexA !in 0 until rows) throw IndexOutOfBoundsException("indexA is out of range: $indexA")
+    if (indexB !in 0 until rows) throw IndexOutOfBoundsException("indexB is out of range: $indexB")
+
+    for (column in 0 until columns) {
+        val pointA = Point(column, indexA)
+        val pointB = Point(column, indexB)
+        set(pointB, set(pointA, get(pointB)))
+    }
+
+    return this
+}
+
+fun <T> MutableGrid2D<T>.swapColumns(indexA: Int, indexB: Int): MutableGrid2D<T> {
+    if (indexA == indexB) return this
+    if (indexA !in 0 until columns) throw IndexOutOfBoundsException("indexA is out of range: $indexA")
+    if (indexB !in 0 until columns) throw IndexOutOfBoundsException("indexB is out of range: $indexB")
+
+    for (row in 0 until rows) {
+        val pointA = Point(indexA, row)
+        val pointB = Point(indexB, row)
+        set(pointB, set(pointA, get(pointB)))
+    }
+
+    return this
+}
 
 // find / search functions
 
